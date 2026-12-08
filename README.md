@@ -108,3 +108,26 @@ Para el asistente con Selenium:
 ```bash
 python agente_selenium.py
 ```
+
+## Implementación del estudiante
+
+La versión 1.1 separa normalización y extracción de entidades. No elimina letras dentro de ciudades. Reconoce acentos, mayúsculas, empresas conocidas y tickers explícitos. `salir`, `adiós`, EOF y Ctrl+C terminan la conversación.
+
+- `python main.py`: clima mediante wttr.in; acciones mediante yfinance.
+- `python agente_selenium.py`: consulta meteorológica con Selenium y Google; acciones con yfinance.
+- `python -m unittest -v`: seis pruebas locales sin red.
+- `python prueba_selenium.py`: navegación visible por Google, Hybridge y OpenAI.
+
+### Windows / PowerShell
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+```
+
+Las cotizaciones indican ticker, divisa y fecha del último cierre disponible; no se presentan como una cotización instantánea. Los resultados meteorológicos pueden corresponder a la ubicación más cercana devuelta por la fuente. Google puede cambiar selectores o bloquear consultas; los errores se muestran sin inventar resultados. Selenium Manager requiere conectividad para obtener el controlador de Chrome.
+
+### Validación
+
+Pasaron seis pruebas unitarias: normalización, extracción de ciudades, empresas y tickers, enrutamiento, ubicación vacía y salida del programa. La validación de consultas reales y la grabación de pantalla están pendientes de instalar dependencias y comprobar conectividad con las fuentes.
